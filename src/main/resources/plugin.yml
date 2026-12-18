@@ -1,0 +1,17 @@
+name: TanriBoss
+version: 1.0.0
+main: com.tanriboss.TanriBossPlugin
+api-version: '1.21.11'
+author: you
+description: Block-animasyonlu, tanrisal skilleri olan Kadim Tanri boss'u.
+
+commands:
+  tboss:
+    description: Kadim Tanri boss komutlari
+    usage: /tboss <spawn|kill|skill <isim>>
+    permission: tanriboss.admin
+
+permissions:
+  tanriboss.admin:
+    description: Boss'u yonetme yetkisi
+    default: op
