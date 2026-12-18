@@ -27,15 +27,20 @@ public final class BossCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        switch (args[0].toLowerCase()) {
+        switch (args[0].toLowerCase(java.util.Locale.ROOT)) {
             case "spawn" -> {
                 if (!(sender instanceof Player p)) {
                     sender.sendMessage("Bu komutu oyuncu kullanmali.");
                     return true;
                 }
-                Location ahead = p.getLocation().add(p.getLocation().getDirection().setY(0).normalize().multiply(10));
-                manager.spawn(manager.groundPublic(ahead));
-                sender.sendMessage(Component.text("Kadim Tanri uyaniyor...", NamedTextColor.GOLD));
+                try {
+                    Location ahead = p.getLocation().add(p.getLocation().getDirection().setY(0).normalize().multiply(10));
+                    manager.spawn(manager.groundPublic(ahead));
+                    sender.sendMessage(Component.text("Kadim Tanri uyaniyor...", NamedTextColor.GOLD));
+                } catch (Exception ex) {
+                    sender.sendMessage(Component.text("Hata: " + ex, NamedTextColor.RED));
+                    ex.printStackTrace();
+                }
             }
             case "kill" -> {
                 manager.remove();
@@ -51,7 +56,7 @@ public final class BossCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
                 try {
-                    BossManager.Skill s = BossManager.Skill.valueOf(args[1].toUpperCase());
+                    BossManager.Skill s = BossManager.Skill.valueOf(args[1].toUpperCase(java.util.Locale.ROOT));
                     Player target = sender instanceof Player pl ? pl : manager.anyPlayer();
                     if (target == null) {
                         sender.sendMessage("Hedef oyuncu yok.");
@@ -71,7 +76,7 @@ public final class BossCommand implements CommandExecutor, TabCompleter {
         StringBuilder sb = new StringBuilder();
         for (BossManager.Skill s : BossManager.Skill.values()) {
             if (sb.length() > 0) sb.append(", ");
-            sb.append(s.name().toLowerCase());
+            sb.append(s.name().toLowerCase(java.util.Locale.ROOT));
         }
         return sb.toString();
     }
@@ -81,11 +86,11 @@ public final class BossCommand implements CommandExecutor, TabCompleter {
         List<String> out = new ArrayList<>();
         if (args.length == 1) {
             for (String s : List.of("spawn", "kill", "skill")) {
-                if (s.startsWith(args[0].toLowerCase())) out.add(s);
+                if (s.startsWith(args[0].toLowerCase(java.util.Locale.ROOT))) out.add(s);
             }
         } else if (args.length == 2 && args[0].equalsIgnoreCase("skill")) {
             for (BossManager.Skill s : BossManager.Skill.values()) {
-                if (s.name().toLowerCase().startsWith(args[1].toLowerCase())) out.add(s.name().toLowerCase());
+                if (s.name().toLowerCase(java.util.Locale.ROOT).startsWith(args[1].toLowerCase(java.util.Locale.ROOT))) out.add(s.name().toLowerCase(java.util.Locale.ROOT));
             }
         }
         return out;
